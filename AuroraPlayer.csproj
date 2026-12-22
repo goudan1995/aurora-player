@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Aurora Player —— 仅 iOS 的本地 + 在线音乐播放器
+    目标框架：.NET 10 (LTS) / C# 14，支持至 2028-11-14
+    .NET 8 / 9 已于 2026-11-10 停止安全更新，故不使用。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <ApplicationId>cn.aurora.player</ApplicationId>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <RootNamespace>AuroraPlayer</RootNamespace>
+  </PropertyGroup>
+
+  <!-- iOS 设备/模拟器通用构建 -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <CodesignKey>iPhone Developer</CodesignKey>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <CodesignKey>iPhone Distribution</CodesignKey>
+    <CodesignProvision>Automatic</CodesignProvision>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 原生 SQLite，本地曲库与音源脚本元数据 -->
+    <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+    <!-- MediaElement 等社区控件：14.x–16.x 对应 .NET 10；18.x 对应 .NET 11，勿用 -->
+    <PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
+    <!-- MVVM 轻量工具，仅用 ObservableObject / ReloadCommand，不引入重型框架 -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <!--
+    音源脚本引擎：iOS 使用系统 JavaScriptCore.framework 运行洛雪脚本，
+    通过 P/Invoke 绑定（见 Sources/JavaScriptCoreBindings.cs），无需第三方 NuGet。
+    iOS 链接器需要显式知晓该系统框架，否则符号解析失败。
+  -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-ios'">
+    <MtouchExtraArgs>$(MtouchExtraArgs) -framework JavaScriptCore</MtouchExtraArgs>
+  </ItemGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources/AppIcon/appicon.svg" />
+    <MauiSplashScreen Include="Resources/Splash/splash.svg" Color="#121418" />
+    <MauiImage Include="Resources/Images/*.svg" />
+    <MauiFont Include="Resources/Fonts/*.ttf" />
+    <MauiAsset Include="Resources/Raw/*" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

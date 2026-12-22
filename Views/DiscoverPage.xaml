@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AuroraPlayer.ViewModels"
+             xmlns:models="clr-namespace:AuroraPlayer.Models"
+             x:Class="AuroraPlayer.Views.DiscoverPage"
+             Title="发现"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource BackgroundDark}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,24" Spacing="24">
+
+            <Label Text="发现" Style="{StaticResource PageTitle}" />
+
+            <Frame Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="为你推荐" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="播放全部" Command="{Binding PlayForYouCommand}" Padding="14,0" HeightRequest="36" />
+                    </Grid>
+                    <Label Text="基于你的本地听歌偏好生成，全部在本机计算" Style="{StaticResource Caption}" />
+                    <CollectionView ItemsSource="{Binding ForYou}" SelectionMode="None" HeightRequest="260">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Track">
+                                <HorizontalStackLayout Spacing="12" Padding="4,8">
+                                    <Label Text="♫" TextColor="{StaticResource Accent}" FontSize="16" VerticalOptions="Center" />
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Artist}" Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="最近常听" Style="{StaticResource SectionTitle}" />
+                    <CollectionView ItemsSource="{Binding MostPlayed}" SelectionMode="None" HeightRequest="220">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Track">
+                                <HorizontalStackLayout Spacing="12" Padding="4,8">
+                                    <Label Text="{Binding PlayCount, StringFormat='{0}x'}" TextColor="{StaticResource Accent}"
+                                           FontSize="12" WidthRequest="32" VerticalOptions="Center" />
+                                    <Label Text="{Binding Title}" LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

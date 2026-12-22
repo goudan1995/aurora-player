@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AuroraPlayer.ViewModels"
+             xmlns:models="clr-namespace:AuroraPlayer.Models"
+             x:Class="AuroraPlayer.Views.SourcesPage"
+             Title="音源"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource BackgroundDark}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,24" Spacing="20">
+
+            <Label Text="音源管理" Style="{StaticResource PageTitle}" />
+
+            <Frame Style="{StaticResource Card}" BorderColor="{StaticResource Accent}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="导入洛雪音源脚本" Style="{StaticResource SectionTitle}" />
+                    <Label Text="本 App 不内置任何音源。请粘贴你信任的脚本链接或脚本正文，脚本在你设备本地的沙箱中运行。"
+                           Style="{StaticResource Caption}" />
+                    <Entry Placeholder="https://.../source.js" Text="{Binding ScriptUrl}" />
+                    <Button Text="从链接导入" Command="{Binding ImportFromUrlCommand}" />
+                    <Editor Placeholder="或直接粘贴脚本源码（.js）" Text="{Binding ScriptBody}" HeightRequest="100"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceAltDark}}" />
+                    <Button Text="从文本导入" Command="{Binding ImportFromTextCommand}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceAltDark}}"
+                            TextColor="{AppThemeBinding Light={StaticResource TextPrimary}, Dark={StaticResource TextPrimaryDark}}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource Caption}" />
+
+            <Label Text="已导入的音源" Style="{StaticResource SectionTitle}" />
+
+            <CollectionView ItemsSource="{Binding Scripts}" SelectionMode="None" HeightRequest="400">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:SourceScript">
+                        <Frame Style="{StaticResource Card}" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding IsEnabled, StringFormat='启用: {0}'}"
+                                       Style="{StaticResource Caption}" HorizontalOptions="End" />
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding SupportedPlatforms}"
+                                       Style="{StaticResource Caption}" />
+                                <Label Grid.Row="2" Grid.Column="0" Text="{Binding Version, StringFormat='v{0}'}"
+                                       Style="{StaticResource Caption}" />
+                                <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="6" HorizontalOptions="End">
+                                    <Button Text="切换" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SourcesViewModel}}, Path=ToggleCommand}"
+                                            CommandParameter="{Binding .}" Padding="10,0" HeightRequest="32" FontSize="12" />
+                                    <Button Text="刷新" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SourcesViewModel}}, Path=RefreshCommand}"
+                                            CommandParameter="{Binding .}" Padding="10,0" HeightRequest="32" FontSize="12" />
+                                    <Button Text="删除" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SourcesViewModel}}, Path=DeleteCommand}"
+                                            CommandParameter="{Binding .}" Padding="10,0" HeightRequest="32" FontSize="12"
+                                            BackgroundColor="{StaticResource Danger}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

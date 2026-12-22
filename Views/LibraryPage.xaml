@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AuroraPlayer.ViewModels"
+             xmlns:models="clr-namespace:AuroraPlayer.Models"
+             x:Class="AuroraPlayer.Views.LibraryPage"
+             Title="资料库"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource BackgroundDark}}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="20,16,20,0">
+
+        <Label Grid.Row="0" Text="我的音乐" Style="{StaticResource PageTitle}" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,16,0,12">
+            <Entry Grid.Column="0" Placeholder="搜索标题、艺术家、专辑"
+                   Text="{Binding SearchText}" ReturnCommand="{Binding SearchCommand}" />
+            <Button Grid.Column="1" Text="导入" Command="{Binding ImportFilesCommand}" Padding="18,0" />
+        </Grid>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Tracks}"
+                        SelectionMode="None" EmptyView="还没有本地音乐，点「导入」添加">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Track">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="删除" BackgroundColor="{StaticResource Danger}"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}, Path=DeleteTrackCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Grid ColumnDefinitions="44,*,Auto" Padding="4,10" ColumnSpacing="12">
+                            <Frame Grid.Column="0" WidthRequest="44" HeightRequest="44" CornerRadius="8"
+                                   Padding="0" HasShadow="False" BackgroundColor="{StaticResource AccentSoft}"
+                                   VerticalOptions="Center" HorizontalOptions="Center">
+                                <Label Text="♫" FontSize="20" TextColor="{StaticResource Accent}"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Artist}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2" Text="▶" FontSize="14" WidthRequest="40" HeightRequest="40"
+                                    CornerRadius="20" Padding="0"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}, Path=PlayTrackCommand}"
+                                    CommandParameter="{Binding .}" VerticalOptions="Center" />
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Padding="0,10,0,14" ColumnSpacing="12">
+            <Label Grid.Column="0" Text="{Binding StatusMessage}" Style="{StaticResource Caption}" />
+            <Button Grid.Column="1" Text="播放全部" Command="{Binding PlayAllCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>

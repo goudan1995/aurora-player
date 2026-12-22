@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AuroraPlayer.ViewModels"
+             xmlns:models="clr-namespace:AuroraPlayer.Models"
+             x:Class="AuroraPlayer.Views.PlaylistPage"
+             Title="歌单"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource BackgroundDark}}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="20,16,20,0" RowSpacing="12">
+
+        <Label Grid.Row="0" Text="歌单" Style="{StaticResource PageTitle}" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Entry Grid.Column="0" Placeholder="粘贴汽水/网易云歌单分享链接"
+                   Text="{Binding ShareText}" ReturnCommand="{Binding ImportShareLinkCommand}" />
+            <Button Grid.Column="1" Text="导入" Command="{Binding ImportShareLinkCommand}" Padding="16,0" />
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Label Grid.Column="0" Text="{Binding StatusMessage}" Style="{StaticResource Caption}" VerticalOptions="Center" />
+            <Button Grid.Column="1" Text="新建歌单" Command="{Binding CreatePlaylistCommand}" Padding="16,0" />
+        </Grid>
+
+        <Grid Grid.Row="3" ColumnDefinitions="140,*" ColumnSpacing="16">
+            <CollectionView Grid.Column="0" ItemsSource="{Binding Playlists}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Playlist">
+                        <Frame Style="{StaticResource Card}" Padding="12" Margin="0,0,0,8"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlaylistViewModel}}, Path=SelectPlaylistCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding SourcePlatform}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" RowSpacing="10">
+                <HorizontalStackLayout Grid.Row="0" Spacing="12">
+                    <Label Text="{Binding SelectedPlaylist.Name}" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    <Button Text="播放" Command="{Binding PlayPlaylistCommand}" Padding="14,0" HeightRequest="36" />
+                </HorizontalStackLayout>
+
+                <CollectionView Grid.Row="1" ItemsSource="{Binding Tracks}" SelectionMode="None" EmptyView="该歌单暂无曲目">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Track">
+                            <VerticalStackLayout Padding="4,8" Spacing="2">
+                                <Label Text="{Binding Title}" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Artist}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:AuroraPlayer.ViewModels"
+             x:Class="AuroraPlayer.Views.PlayerPage"
+             Title="正在播放"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource BackgroundDark}}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Padding="24,24,24,32" RowSpacing="20">
+
+        <!-- 底层播放器：由 AudioPlayerService 控制，页面只负责挂载 -->
+        <toolkit:MediaElement x:Name="Player" IsVisible="False" ShouldAutoPlay="False" />
+
+        <Label Grid.Row="0" Text="正在播放" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+
+        <Frame Grid.Row="1" WidthRequest="260" HeightRequest="260" CornerRadius="20" Padding="0"
+               HasShadow="False" BackgroundColor="{StaticResource AccentSoft}"
+               HorizontalOptions="Center" VerticalOptions="Center">
+            <Label Text="♫" FontSize="96" TextColor="{StaticResource Accent}"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+        </Frame>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="6" HorizontalOptions="Center">
+            <Label Text="{Binding CurrentTrack.Title}" FontSize="22" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+            <Label Text="{Binding CurrentTrack.Artist}" Style="{StaticResource Caption}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="6">
+            <Slider Minimum="0" Maximum="{Binding Duration.TotalSeconds}" Value="{Binding Position.TotalSeconds}"
+                    MinimumTrackColor="{StaticResource Accent}" MaximumTrackColor="{StaticResource Divider}"
+                    ThumbColor="{StaticResource Accent}" />
+            <Grid ColumnDefinitions="Auto,Auto" HorizontalOptions="Fill">
+                <Label Grid.Column="0" Text="{Binding Position}" Style="{StaticResource Caption}" />
+                <Label Grid.Column="1" Text="{Binding Duration}" Style="{StaticResource Caption}" HorizontalOptions="End" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="4" Spacing="32" HorizontalOptions="Center" VerticalOptions="Center">
+            <Button Text="⏮" FontSize="22" WidthRequest="60" HeightRequest="60" CornerRadius="30" Padding="0"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceAltDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource TextPrimary}, Dark={StaticResource TextPrimaryDark}}"
+                    Command="{Binding PreviousCommand}" />
+            <Button Text="{Binding PlaybackIcon}" FontSize="22" WidthRequest="72" HeightRequest="72" CornerRadius="36" Padding="0"
+                    Command="{Binding TogglePlayCommand}" />
+            <Button Text="⏭" FontSize="22" WidthRequest="60" HeightRequest="60" CornerRadius="30" Padding="0"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceAltDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource TextPrimary}, Dark={StaticResource TextPrimaryDark}}"
+                    Command="{Binding NextCommand}" />
+        </HorizontalStackLayout>
+
+        <Grid Grid.Row="5" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+            <Label Grid.Column="0" Text="音量" Style="{StaticResource Caption}" />
+            <Slider Grid.Column="1" Minimum="0" Maximum="1" Value="{Binding Volume}"
+                    MinimumTrackColor="{StaticResource Accent}" ThumbColor="{StaticResource Accent}" />
+        </Grid>
+    </Grid>
+</ContentPage>
