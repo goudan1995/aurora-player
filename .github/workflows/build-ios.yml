@@ -15,7 +15,7 @@ on:
 
 env:
   DOTNET_VERSION: '10.0.x'
-  PROJECT: AuroraPlayer/AuroraPlayer.csproj
+  PROJECT: AuroraPlayer.csproj
   CONFIG: Release
 
 jobs:
